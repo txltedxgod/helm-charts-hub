@@ -10,7 +10,22 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Validate syntax
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: v3.14.0
+
+      - name: Lint and Render Charts
         run: |
-          echo "Validating syntax and manifests..."
+          set -euo pipefail
+          for chart in charts/*; do
+            if [ -d "$chart" ]; then
+              echo "Linting $chart..."
+              helm lint "$chart"
+              echo "Rendering $chart..."
+              helm template test-release "$chart" > /dev/null
+            fi
+          done

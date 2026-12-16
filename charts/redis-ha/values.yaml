@@ -5,11 +5,6 @@ image:
   tag: "7.2-alpine"
   pullPolicy: IfNotPresent
 
-sentinel:
-  enabled: true
-  port: 26379
-  quorum: 2
-
 persistence:
   enabled: true
   size: 10Gi
