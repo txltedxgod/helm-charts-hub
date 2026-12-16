@@ -45,14 +45,14 @@ autoscaling:
 
 livenessProbe:
   httpGet:
-    path: /healthz
+    path: /
     port: http
   initialDelaySeconds: 15
   periodSeconds: 10
 
 readinessProbe:
   httpGet:
-    path: /ready
+    path: /
     port: http
   initialDelaySeconds: 5
   periodSeconds: 5

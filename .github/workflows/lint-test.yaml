@@ -20,11 +20,14 @@ jobs:
         with:
           version: v3.14.0
 
-      - name: Lint Charts
+      - name: Lint and Template Charts
         run: |
+          set -euo pipefail
           for chart in charts/*; do
             if [ -d "$chart" ]; then
               echo "Linting $chart..."
               helm lint "$chart"
+              echo "Templating $chart..."
+              helm template test-release "$chart" > /dev/null
             fi
           done
